@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raising Curious Minds — A Parent's Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate:       #2e3d49;
+    --slate-mid:   #4a5e6d;
+    --slate-light: #e8edf0;
+    --cream:       #faf7f2;
+    --cream-dark:  #f0ebe1;
+    --teal:        #3a8c8c;
+    --teal-dark:   #2a6b6b;
+    --teal-light:  #d4ecec;
+    --terracotta:  #c0654a;
+    --terra-light: #f7e9e4;
+    --amber:       #d4915a;
+    --amber-light: #fdf0e4;
+    --ink:         #1c2b35;
+    --mid:         #6b7f8c;
+    --rule:        rgba(58,140,140,0.18);
+    --warm:        #faf7f2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── LANDING ── */
+  .landing {
+    position: fixed;
+    inset: 0;
+    background: var(--slate);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 48px 32px;
+    text-align: center;
+    overflow: hidden;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .landing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 80%, rgba(58,140,140,0.22) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 20%, rgba(212,145,90,0.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .landing.hidden {
+    opacity: 0;
+    transform: translateY(-24px);
+    pointer-events: none;
+  }
+  .landing-eyebrow {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 24px;
+    opacity: 0.85;
+    position: relative;
+  }
+  .landing-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(32px, 8vw, 58px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 4px;
+    position: relative;
+    letter-spacing: -0.5px;
+  }
+  .landing-title em {
+    font-style: italic;
+    color: var(--teal-light);
+    display: block;
+  }
+  .landing-sub {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin: 20px 0 32px;
+    position: relative;
+  }
+  .landing-rule {
+    width: 40px;
+    height: 2px;
+    background: var(--teal);
+    border-radius: 2px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .landing-desc {
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.72);
+    max-width: 460px;
+    margin: 0 auto 40px;
+    position: relative;
+    font-weight: 300;
+  }
+  .landing-btn {
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 100px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(58,140,140,0.35);
+  }
+  .landing-btn:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(58,140,140,0.4);
+  }
+  .landing-footer-note {
+    position: absolute;
+    bottom: 20px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+
+  /* ── APP WRAPPER ── */
+  .app-wrap {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease 0.3s;
+  }
+  .app-wrap.visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ── NAV ── */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--slate);
+    padding: 10px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border-bottom: 1px solid rgba(58,140,140,0.25);
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+    min-width: max-content;
+    justify-content: center;
+  }
+  .pill {
+    padding: 7px 18px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.6);
+    background: transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'Nunito Sans', sans-serif;
+  }
+  .pill.active, .pill:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    animation: fadeUp 0.4s ease;
+    padding: 24px 16px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .section.active { display: block; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTION HEADER ── */
+  .sec-header {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .phase-tag {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .sec-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    color: var(--slate);
+  }
+  .sec-intro {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--mid);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* ── QUOTE BLOCK ── */
+  .quote-block {
+    background: var(--teal);
+    color: white;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin: 16px 0;
+  }
+  .quote-block p {
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  /* ── INFO CARDS ── */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 10px rgba(46,61,73,0.05);
+  }
+
+  /* ── CARD GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .cards-grid .card { margin-bottom: 0; }
+  @media(max-width:480px){ .cards-grid{grid-template-columns:1fr;} .cards-grid .card{margin-bottom:0;} }
+  .card-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    font-family: 'Nunito Sans', sans-serif;
+  }
+  .card-row { display: flex; gap: 14px; align-items: flex-start; }
+  .card h3 {
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    margin-bottom: 5px;
+    font-weight: 700;
+    color: var(--slate);
+  }
+  .card p { font-size: 14px; line-height: 1.65; color: #4a5968; }
+
+  /* ── REFLECT CARDS ── */
+  .ps-card {
+    background: linear-gradient(135deg, #2e3d49 0%, #1c2b35 100%);
+    border-radius: 16px;
+    padding: 18px 20px;
+    color: white;
+    margin: 14px 0;
+  }
+  .ps-label {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .ps-question {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    line-height: 1.65;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* ── PROGRESS DOTS ── */
+  .ae-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .ae-dot-wrap { display: flex; gap: 8px; }
+  .ae-dot-step {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(58,140,140,0.2);
+    transition: background 0.3s, transform 0.3s;
+    display: inline-block;
+  }
+  .ae-dot-step.active {
+    background: var(--teal);
+    transform: scale(1.3);
+  }
+  .ae-progress-label {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mid);
+    font-weight: 600;
+  }
+
+  /* ── SLIDES ── */
+  .ae-slide { display: none; animation: fadeUp 0.35s ease; }
+  .ae-slide.active { display: block; }
+
+  /* ── NAV BUTTONS ── */
+  .ae-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .ae-continue-btn {
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 100px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .ae-continue-btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+  .ae-continue-btn.done { background: var(--slate); }
+  .ae-back-btn {
+    background: transparent;
+    color: var(--mid);
+    border: 1.5px solid rgba(0,0,0,0.12);
+    padding: 12px 22px;
+    border-radius: 100px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ae-back-btn:hover { border-color: var(--slate); color: var(--slate); }
+
+  /* ── AE PRINCIPLES ── */
+  .ae-principle {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(0,0,0,0.06);
+    align-items: flex-start;
+  }
+  .ae-principles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ae-principles-grid .ae-principle { margin-bottom: 0; }
+  @media(max-width:480px){ .ae-principles-grid{grid-template-columns:1fr;} }
+  .ae-principle .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .ae-principle p { font-size: 14px; line-height: 1.65; color: #4a5968; }
+  .ae-principle strong { color: var(--slate); }
+
+  /* ── AE STEPS ── */
+  .ae-step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .ae-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .ae-icon-alt { background: var(--slate-light); }
+  .ae-step-body h3 {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--slate);
+  }
+  .ae-step-body p { font-size: 14px; line-height: 1.65; color: #4a5968; }
+
+  /* ── MIRROR GRID ── */
+  .mirror-grid { display: grid; gap: 10px; margin: 14px 0; grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:480px){ .mirror-grid{grid-template-columns:1fr;} }
+  .mirror-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .mirror-header {
+    padding: 11px 16px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mirror-header.well { background: var(--teal); color: white; }
+  .mirror-header.hard { background: var(--slate); color: rgba(255,255,255,0.85); }
+  .mirror-header.connect { background: var(--teal-light); color: var(--teal-dark); }
+  .mirror-body { padding: 14px 16px; }
+  .mirror-body p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #3a4a55;
+    margin-bottom: 10px;
+    font-style: italic;
+    font-family: 'Lora', serif;
+  }
+  .mirror-body p:last-child { margin-bottom: 0; }
+  .mirror-note {
+    font-size: 12px;
+    font-style: normal !important;
+    font-family: 'Nunito Sans', sans-serif !important;
+    color: var(--mid);
+    border-top: 1px solid rgba(0,0,0,0.07);
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+
+  /* ── SCENARIO TABS ── */
+  .tap-hint {
+    font-size: 12px;
+    color: var(--mid);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .scenario-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .sc-tab {
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    background: white;
+    color: var(--mid);
+    transition: all 0.2s;
+    font-family: 'Nunito Sans', sans-serif;
+  }
+  .sc-tab.active {
+    background: var(--slate);
+    border-color: var(--slate);
+    color: white;
+  }
+  .scenario-panel { display: none; }
+  .scenario-panel.active { display: block; animation: fadeUp 0.3s ease; }
+
+  /* ── SITUATION GRID ── */
+  .situation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media(max-width:520px){ .situation-grid{grid-template-columns:1fr;} }
+  .sit-box {
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .sit-box.situation { background: var(--teal-light); border: 1.5px solid rgba(58,140,140,0.25); }
+  .sit-box.feeling { background: var(--terra-light); border: 1.5px solid rgba(192,101,74,0.2); }
+  .sit-box h4 {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--mid);
+  }
+  .sit-box p { font-size: 13.5px; line-height: 1.6; color: var(--slate); }
+
+  /* ── IMPACT BOX ── */
+  .impact-box {
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    padding: 14px 16px;
+    border-radius: 0 12px 12px 0;
+    margin: 12px 0;
+  }
+  .impact-box .label {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  .impact-box blockquote {
+    font-style: italic;
+    font-size: 14px;
+    color: var(--slate);
+    margin-bottom: 10px;
+    font-family: 'Lora', serif;
+    line-height: 1.55;
+  }
+  .impact-box p { font-size: 13.5px; line-height: 1.65; color: #556070; }
+
+  /* ── ACCORDION ── */
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(58,140,140,0.3); }
+    50% { box-shadow: 0 0 0 6px rgba(58,140,140,0); }
+  }
+  .accordion {
+    border: 1.5px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 10px 0;
+    background: white;
+  }
+  .acc-toggle {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--teal-light);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    text-align: left;
+  }
+  .acc-toggle:not(.open) { animation: pulse-border 2.5s ease-in-out infinite; }
+  .acc-toggle::after { content: '+'; font-size: 20px; font-weight: 300; transition: transform 0.3s; }
+  .acc-toggle.open::after { transform: rotate(45deg); }
+  .acc-body { display: none; padding: 18px 20px; }
+  .acc-body.open { display: block; }
+  .acc-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+  .acc-item:last-child { margin-bottom: 0; }
+  .acc-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal); margin-top: 6px; flex-shrink: 0;
+  }
+  .acc-item p { font-size: 14px; line-height: 1.65; color: #4a5968; }
+  .acc-item strong { color: var(--teal-dark); display: block; margin-bottom: 2px; }
+
+  /* ── SHIFT TABLE ── */
+  .shift-wrap {
+    background: white;
+    border-radius: 16px;
+    padding: 4px 12px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .shift-table { width: 100%; border-collapse: collapse; }
+  .shift-table tr { border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .shift-table tr:last-child { border-bottom: none; }
+  .shift-table td { padding: 14px 12px; font-size: 14px; vertical-align: top; line-height: 1.5; }
+  .shift-table td:first-child { color: #999; text-decoration: line-through; width: 45%; }
+  .shift-table td:nth-child(2) { color: var(--mid); text-align: center; width: 10%; font-size: 18px; }
+  .shift-table td:last-child { color: var(--teal-dark); font-weight: 600; }
+
+  /* ── REPORT LEVELS ── */
+  .level-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .level-num {
+    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: white;
+  }
+  .level-body {
+    flex: 1;
+    padding: 11px 14px;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+  }
+  .level-body .pct { font-size: 11px; color: var(--mid); margin-bottom: 2px; }
+  .level-body .name { font-weight: 700; font-size: 14px; margin-bottom: 2px; color: var(--slate); }
+  .level-body .advice { font-size: 12.5px; color: #666; font-style: italic; font-family: 'Lora', serif; }
+
+  /* ── CONTEXT BOX ── */
+  .context-box {
+    background: var(--teal-light);
+    border: 1.5px solid rgba(58,140,140,0.25);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--slate);
+  }
+  .context-box strong { color: var(--teal-dark); }
+
+  /* ── STEPS LIST ── */
+  .steps-list { list-style: none; counter-reset: steps; }
+  .steps-list li {
+    counter-increment: steps;
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #4a5968;
+  }
+  .steps-list li::before {
+    content: counter(steps);
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+    flex-shrink: 0;
+    font-family: 'Nunito Sans', sans-serif;
+  }
+
+  /* ── MOBILE OPTIMISATIONS ── */
+  @media(max-width:480px){
+    /* Tighter section spacing */
+    .section { padding: 16px 12px 28px; }
+    .sec-header { margin-bottom: 12px; padding-bottom: 10px; }
+    .sec-title { font-size: 22px; margin-bottom: 6px; }
+    .sec-intro { font-size: 13px; line-height: 1.6; }
+    .phase-tag { font-size: 9px; letter-spacing: 3px; margin-bottom: 6px; }
+
+    /* Compact quote blocks */
+    .quote-block { padding: 14px 16px; margin: 10px 0; border-radius: 12px; }
+    .quote-block p { font-size: 14px; line-height: 1.55; }
+
+    /* Compact cards */
+    .card { padding: 14px 14px; margin-bottom: 8px; border-radius: 12px; }
+    .card h3 { font-size: 14px; }
+    .card p { font-size: 13px; line-height: 1.55; }
+    .card-num { width: 26px; height: 26px; font-size: 11px; }
+    .card-row { gap: 10px; }
+
+    /* Compact principles */
+    .ae-principle { padding: 10px 12px; margin-bottom: 6px; gap: 10px; }
+    .ae-principle p { font-size: 13px; line-height: 1.55; }
+    .ae-principle .dot { width: 8px; height: 8px; margin-top: 4px; }
+
+    /* Compact reflect cards */
+    .ps-card { padding: 14px 16px; margin: 10px 0; border-radius: 12px; }
+    .ps-label { font-size: 9px; margin-bottom: 8px; }
+    .ps-question { font-size: 13px; line-height: 1.55; }
+
+    /* Compact mirror cards */
+    .mirror-grid { gap: 8px; margin: 10px 0; }
+    .mirror-header { padding: 9px 12px; font-size: 9px; }
+    .mirror-body { padding: 10px 12px; }
+    .mirror-body p { font-size: 13px; line-height: 1.55; margin-bottom: 8px; }
+    .mirror-note { font-size: 11px; padding-top: 8px; margin-top: 8px; }
+
+    /* Compact steps */
+    .ae-step { gap: 10px; margin-bottom: 10px; }
+    .ae-icon { width: 34px; height: 34px; font-size: 14px !important; border-radius: 8px; }
+    .ae-step-body h3 { font-size: 14px; }
+    .ae-step-body p { font-size: 13px; line-height: 1.55; }
+
+    /* Smaller nav */
+    .ae-nav { margin-top: 14px; padding-top: 10px; }
+    .ae-continue-btn { padding: 11px 22px; font-size: 12px; }
+    .ae-back-btn { padding: 10px 18px; font-size: 12px; }
+
+    /* Progress dots */
+    .ae-progress { margin-bottom: 16px; gap: 8px; }
+    .ae-progress-label { font-size: 10px; }
+
+    /* Scenario section */
+    .situation-grid { gap: 8px; margin-bottom: 12px; }
+    .sit-box { padding: 12px; }
+    .sit-box h4 { font-size: 9px; margin-bottom: 6px; }
+    .sit-box p { font-size: 12.5px; line-height: 1.55; }
+    .scenario-tabs { gap: 6px; margin-bottom: 14px; }
+    .sc-tab { padding: 7px 14px; font-size: 12px; }
+    .tap-hint { font-size: 11px; margin-bottom: 8px; }
+
+    /* Impact box */
+    .impact-box { padding: 12px 14px; margin: 10px 0; }
+    .impact-box .label { font-size: 9px; margin-bottom: 6px; }
+    .impact-box blockquote { font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
+    .impact-box p { font-size: 12.5px; line-height: 1.55; }
+
+    /* Accordion */
+    .accordion { margin: 8px 0; }
+    .acc-toggle { padding: 12px 14px; font-size: 13px; }
+    .acc-body { padding: 12px 14px; }
+    .acc-item { gap: 10px; margin-bottom: 10px; }
+    .acc-item p { font-size: 13px; line-height: 1.55; }
+    .acc-dot { width: 6px; height: 6px; margin-top: 5px; }
+
+    /* Shift table */
+    .shift-table td { padding: 10px 8px; font-size: 12.5px; line-height: 1.45; }
+
+    /* Context box */
+    .context-box { padding: 12px 14px; margin: 8px 0; font-size: 13px; line-height: 1.6; }
+
+    /* Level rows */
+    .level-num { width: 36px; font-size: 16px; }
+    .level-body { padding: 9px 10px; }
+    .level-body .name { font-size: 13px; }
+    .level-body .advice { font-size: 11.5px; }
+
+    /* Steps list */
+    .steps-list li { font-size: 13px; line-height: 1.55; gap: 10px; margin-bottom: 10px; }
+    .steps-list li::before { min-width: 24px; height: 24px; font-size: 11px; }
+
+    /* Nav pills — two-row grid */
+    .nav-wrap { padding: 8px 10px; overflow-x: visible; }
+    .nav-pills { flex-wrap: wrap; justify-content: center; min-width: unset; gap: 6px; }
+    .pill { padding: 6px 12px; font-size: 9px; letter-spacing: 0.5px; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 12px;
+    color: #aaa;
+    border-top: 1px solid var(--slate-light);
+    background: white;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── LANDING ─── -->
+<div class="landing" id="landing">
+  <div class="landing-eyebrow">A Guide for Parents of Teenagers</div>
+  <div class="landing-title">Raising<em>Curious Minds</em></div>
+  <div class="landing-sub">Supporting Your Teen Through Learning</div>
+  <div class="landing-rule"></div>
+  <p class="landing-desc">A practical, compassionate guide for any parent navigating the school years — how to talk to your teenager about learning, results, and the pressures they carry.</p>
+  <button class="landing-btn" onclick="enterApp()">Start the Guide →</button>
+  <div style="margin-top:20px;font-size:12px;color:rgba(255,255,255,0.35);position:relative;">
+    Developed by <a href="https://www.kulalearn.com" target="_blank" style="color:rgba(255,255,255,0.55);font-weight:700;text-decoration:none;letter-spacing:0.3px;">kulalearn.com</a>
+  </div>
+
+</div>
+
+<!-- ─── APP ─── -->
+<div class="app-wrap" id="app-wrap">
+
+<div class="nav-wrap">
+  <div class="nav-pills">
+    <button class="pill active" onclick="show('enquiry')">Appreciative Enquiry</button>
+    <button class="pill" onclick="show('understanding')">Understanding Your Teen</button>
+    <button class="pill" onclick="show('scenarios')">3 Real Scenarios</button>
+    <button class="pill" onclick="show('shifts')">What Helps Most</button>
+    <button class="pill" onclick="show('report')">Reading Results</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 0 — APPRECIATIVE ENQUIRY
+════════════════════════════════════════ -->
+<div id="enquiry" class="section active">
+  <div class="ae-progress">
+    <div class="ae-dot-wrap">
+      <span class="ae-dot-step active" id="aedot1"></span>
+      <span class="ae-dot-step" id="aedot2"></span>
+      <span class="ae-dot-step" id="aedot3"></span>
+      <span class="ae-dot-step" id="aedot4"></span>
+    </div>
+    <div class="ae-progress-label" id="ae-progress-label">1 of 4</div>
+  </div>
+
+  <!-- Slide 1 -->
+  <div class="ae-slide active" id="ae-slide-1">
+    <div class="sec-header">
+      <div class="phase-tag">A Tool for Every Conversation · Part 1</div>
+      <h2 class="sec-title">Start With What's Already Working</h2>
+      <p class="sec-intro">One of the most powerful shifts you can make as a parent is simply how you open a conversation — and Appreciative Enquiry shows you how.</p>
+    </div>
+    <div class="quote-block">
+      <p>Most conversations about school start with what's wrong. Appreciative Enquiry starts with what's right — and that changes everything that follows.</p>
+    </div>
+    <h3 style="font-family:'Lora',serif;font-size:18px;margin:24px 0 14px;color:var(--slate);">What Is Appreciative Enquiry?</h3>
+    <div class="ae-principles-grid">
+      <div class="ae-principle">
+        <div class="dot"></div>
+        <p><strong>It builds connection rather than defensiveness.</strong> Instead of diagnosing problems, it deliberately seeks out moments of strength, success, and possibility.</p>
+      </div>
+      <div class="ae-principle">
+        <div class="dot"></div>
+        <p><strong>It shifts the emotional tone first.</strong> When a teenager feels seen for what they've done well, they become more open, more honest, and more willing to tackle what's hard.</p>
+      </div>
+      <div class="ae-principle">
+        <div class="dot"></div>
+        <p><strong>It's not about avoiding difficult realities.</strong> It's about creating the right conditions to face them together — from a place of warmth rather than threat.</p>
+      </div>
+      <div class="ae-principle">
+        <div class="dot"></div>
+        <p><strong>The format is simple.</strong> Ask one question. Then listen — without interrupting, advising, or fixing. The quality of your attention is the whole point.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="ae-slide" id="ae-slide-2">
+    <div class="sec-header">
+      <div class="phase-tag">A Tool for Every Conversation · Part 2</div>
+      <h2 class="sec-title">Two Questions to Reflect On</h2>
+      <p class="sec-intro">These questions are worth sitting with. They don't ask you to analyse a problem — they ask you to remember your best.</p>
+    </div>
+    <div class="ps-card" style="margin-bottom:14px;">
+      <div class="ps-label">Question 1 — Connection</div>
+      <p class="ps-question">Think of a moment — even a small one — when you felt truly connected to your teenager. What was happening? What made that moment possible?</p>
+    </div>
+    <div class="ps-card">
+      <div class="ps-label">Question 2 — When You're at Your Best</div>
+      <p class="ps-question">When your teenager was really struggling — with anything, not just school — what did you do that actually seemed to help? What does it look like when you're at your best as a parent in that kind of moment?</p>
+    </div>
+    <p style="font-size:14px;line-height:1.7;color:#4a5968;margin-top:20px;">Notice what these questions do: they ask you to remember a moment of genuine connection — and to recognise yourself at your best. That memory becomes a resource. It reminds you that you already know how to do this.</p>
+    <div class="quote-block" style="margin-top:24px;">
+      <p>The same questions that helped you reflect just now can open a completely different kind of conversation with your teenager. On the next page — prompts you can use directly with them.</p>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="ae-slide" id="ae-slide-3">
+    <div class="sec-header">
+      <div class="phase-tag">A Tool for Every Conversation · Part 3</div>
+      <h2 class="sec-title">Using It With Your Teenager</h2>
+      <p class="sec-intro">The same approach works in any conversation — whether things are going well or going badly.</p>
+    </div>
+    <div class="mirror-grid">
+      <div class="mirror-card">
+        <div class="mirror-header well">☀️ &nbsp;When Things Are Going Well</div>
+        <div class="mirror-body">
+          <p>What's something that's been going well for you lately — at school or anywhere? What made it possible?</p>
+          <p>What's one thing you've done recently that you're quietly proud of — even if no one else noticed?</p>
+          <p class="mirror-note">Naming success out loud helps your teenager internalise it — rather than letting it pass unremarked.</p>
+        </div>
+      </div>
+      <div class="mirror-card">
+        <div class="mirror-header hard">🌧️ &nbsp;When Things Are Difficult</div>
+        <div class="mirror-body">
+          <p>Can you think of a time when something felt really hard — and you got through it? What did you do? What helped?</p>
+          <p>What's one small thing that has still felt okay, even in the middle of all of this?</p>
+          <p class="mirror-note">Starting here — before the problem — shifts the tone. It reminds your teenager they have capacity, not just struggle.</p>
+        </div>
+      </div>
+      <div class="mirror-card">
+        <div class="mirror-header connect">✨ &nbsp;To Deepen Connection — Any Time</div>
+        <div class="mirror-body">
+          <p>What's one thing about yourself that you wish I understood better?</p>
+          <p>If I asked one of your teachers what they notice is special about you, what do you think they'd say?</p>
+          <p class="mirror-note">These open unexpected doors. You may hear things you didn't know your teenager was thinking about themselves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="ae-slide" id="ae-slide-4">
+    <div class="sec-header">
+      <div class="phase-tag">A Tool for Every Conversation · Part 4</div>
+      <h2 class="sec-title">How to Do It Well</h2>
+      <p class="sec-intro">The question is just the opening. What happens next is what makes the difference.</p>
+    </div>
+    <div class="card">
+      <div class="ae-step">
+        <div class="ae-icon" style="font-family:'Lora',serif;font-weight:700;font-size:16px;color:var(--teal-dark);">01</div>
+        <div class="ae-step-body">
+          <h3>Ask one question, then go quiet</h3>
+          <p>Resist filling silence. A pause doesn't mean they have nothing to say — it often means they're finding something real.</p>
+        </div>
+      </div>
+      <div class="ae-step">
+        <div class="ae-icon" style="font-family:'Lora',serif;font-weight:700;font-size:16px;color:var(--teal-dark);">02</div>
+        <div class="ae-step-body">
+          <h3>Listen to understand, not to respond</h3>
+          <p>No advice, no corrections, no "yes, but." Your only job in this moment is to hear them. They will feel the difference.</p>
+        </div>
+      </div>
+      <div class="ae-step">
+        <div class="ae-icon ae-icon-alt" style="font-family:'Lora',serif;font-weight:700;font-size:16px;color:var(--slate-mid);">03</div>
+        <div class="ae-step-body">
+          <h3>Reflect back what you heard</h3>
+          <p>Try: "So it sounds like you felt proud when…" — this shows them they were truly listened to.</p>
+        </div>
+      </div>
+      <div class="ae-step" style="margin-bottom:0;">
+        <div class="ae-icon ae-icon-alt" style="font-family:'Lora',serif;font-weight:700;font-size:16px;color:var(--slate-mid);">04</div>
+        <div class="ae-step-body">
+          <h3>Don't pivot straight to problems</h3>
+          <p>Let the appreciative question do its work first. A few minutes of genuine curiosity changes the whole tone of whatever comes next.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ae-nav">
+    <button class="ae-back-btn" id="ae-back" onclick="aeNav(-1)" style="display:none;">← Back</button>
+    <button class="ae-continue-btn" id="ae-continue" onclick="aeNav(1)">Continue →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 1 — UNDERSTANDING YOUR TEEN
+════════════════════════════════════════ -->
+<div id="understanding" class="section">
+  <div class="sec-header">
+    <div class="phase-tag">Understanding Your Teenager</div>
+    <h2 class="sec-title">The World They're Navigating</h2>
+    <p class="sec-intro">Supporting your teenager through school begins with understanding the pressures that shape their everyday experience.</p>
+  </div>
+
+  <div class="quote-block">
+    <p>The most common fear for a teenager is not failure itself — it is disappointing the people they love most. That often means you.</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-row">
+        <div class="card-num">1</div>
+        <div>
+          <h3>Identity is being built in real time</h3>
+          <p>Adolescence is when young people work out who they are — academically, socially, and personally. A result is never just a result. It feeds directly into a still-forming sense of self.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-row">
+        <div class="card-num">2</div>
+        <div>
+          <h3>Comparison is constant — and relentless</h3>
+          <p>Teenagers live in a social world where performance is visible. Being seen to struggle, or to fall behind peers, triggers shame responses that adults rarely appreciate the depth of.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-row">
+        <div class="card-num">3</div>
+        <div>
+          <h3>They're managing more than you can see</h3>
+          <p>Academic pressure, social dynamics, identity questions, the future — often all at once, and often without the language to explain what they're feeling.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-row">
+        <div class="card-num">4</div>
+        <div>
+          <h3>Withdrawal is usually self-protection</h3>
+          <p>When teenagers go quiet, disengage, or avoid conversations about school, it is often more complex than we assume. It can be a coping strategy. Fear of disappointing you can lead to hiding results or shutting down entirely.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ps-card">
+    <div class="ps-label">Reflect on this</div>
+    <p class="ps-question">Think back to when you were a teenager. Was there ever a moment when you felt pressure to perform — or were afraid of letting someone down? What did you need from the adults around you?</p>
+  </div>
+
+  <div class="ae-nav">
+    <button class="ae-continue-btn" onclick="document.querySelectorAll('.pill')[2].click()">Continue →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 2 — SCENARIOS
+════════════════════════════════════════ -->
+<div id="scenarios" class="section">
+  <div class="sec-header">
+    <div class="phase-tag">3 Real Scenarios</div>
+    <h2 class="sec-title">Situations & What They Really Need</h2>
+    <p class="sec-intro">Each scenario shows a common parent response, its unintended impact, and a better path forward.</p>
+  </div>
+
+  <p class="tap-hint">Tap a scenario to explore it</p>
+  <div class="scenario-tabs">
+    <button class="sc-tab active" onclick="showScenario(1)">1 · The Dropped Mark</button>
+    <button class="sc-tab" onclick="showScenario(2)">2 · The Hidden Failure</button>
+    <button class="sc-tab" onclick="showScenario(3)">3 · The Pressure of Praise</button>
+  </div>
+
+  <!-- SCENARIO 1 -->
+  <div id="sc1" class="scenario-panel active">
+    <div class="situation-grid">
+      <div class="sit-box situation">
+        <h4>The Situation</h4>
+        <p>Your teenager comes home after a disappointing result in a subject they used to do well in. They're quiet and give one-word answers when you ask how school went.</p>
+      </div>
+      <div class="sit-box feeling">
+        <h4>What They're Feeling</h4>
+        <p>Embarrassed and unsure of themselves. They used to feel capable in this subject. Now they're questioning whether they're as smart as they thought — and afraid you'll be disappointed.</p>
+      </div>
+    </div>
+    <div class="impact-box">
+      <div class="label">A Common Response</div>
+      <blockquote>"You used to be so good at this. What happened? You need to put more effort in — you can't afford to fall behind at this stage."</blockquote>
+      <p>Your teenager hears: "You're not good enough." The focus on past performance creates shame rather than motivation. They become less likely to tell you about future struggles — because the cost of honesty feels too high.</p>
+    </div>
+    <div class="accordion">
+      <button class="acc-toggle" onclick="toggleAcc(this)">Tap to see what your teenager needs to hear</button>
+      <div class="acc-body">
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Start with curiosity, not interrogation</strong>"How are you feeling about how things are going in that subject?"</p></div>
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Normalise the struggle</strong>"It's completely normal for things to get harder as you go up. Everyone hits a wall somewhere."</p></div>
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Separate worth from results</strong>"This result doesn't define you. It's information — let's figure out what it's telling us."</p></div>
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Ask what they need</strong>"What would actually help you right now?"</p></div>
+      </div>
+    </div>
+    <div class="ps-card">
+      <div class="ps-label">Reflect on this</div>
+      <p class="ps-question">Think about a time when you underperformed at something you cared about. What did you need from the people around you — and what made it harder?</p>
+    </div>
+    <div class="ae-nav">
+      <button class="ae-continue-btn" onclick="showScenario(2)">Next scenario →</button>
+    </div>
+  </div>
+
+  <!-- SCENARIO 2 -->
+  <div id="sc2" class="scenario-panel">
+    <div class="situation-grid">
+      <div class="sit-box situation">
+        <h4>The Situation</h4>
+        <p>Your teenager failed a test or assessment and didn't tell you. You find out from a school communication, a report, or by noticing something is off. They'd been telling you everything was fine.</p>
+      </div>
+      <div class="sit-box feeling">
+        <h4>What They're Feeling</h4>
+        <p>Ashamed and scared. They hid it because they weren't ready to face the disappointment they expected. Telling you felt riskier than handling it alone.</p>
+      </div>
+    </div>
+    <div class="impact-box">
+      <div class="label">A Common Response</div>
+      <blockquote>"Why didn't you tell me? I had to find out like this. If you can't be honest with me, how am I supposed to help you?"</blockquote>
+      <p>Your teenager now has two problems: the failed result and a broken trust conversation. The shame deepens. Next time, they will hide things more carefully — the door that needed to open just closed further.</p>
+    </div>
+    <div class="accordion">
+      <button class="acc-toggle" onclick="toggleAcc(this)">Tap to see what your teenager needs to hear</button>
+      <div class="acc-body">
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Lead with the relationship, not the result</strong>"I'm not angry. I'm glad I know now. Let's talk about it."</p></div>
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Try to understand why they hid it</strong>"Were you worried about how I'd react? I want to understand that."</p></div>
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Focus forward, not backward</strong>"What do you need to do now? How can I support you?"</p></div>
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Make it safer for next time</strong>"I want you to know you can always come to me with the hard stuff first."</p></div>
+      </div>
+    </div>
+    <div class="ps-card">
+      <div class="ps-label">Reflect on this</div>
+      <p class="ps-question">Was there ever something you hid from your parents — a result, a mistake — because you were afraid of their reaction? What made you feel like you couldn't tell them?</p>
+    </div>
+    <div class="ae-nav">
+      <button class="ae-continue-btn" onclick="showScenario(3)">Next scenario →</button>
+    </div>
+  </div>
+
+  <!-- SCENARIO 3 -->
+  <div id="sc3" class="scenario-panel">
+    <div class="situation-grid">
+      <div class="sit-box situation">
+        <h4>The Situation</h4>
+        <p>Your teenager has been performing well. You're proud and often mention their results to other family members or friends. Lately they've been anxious before tests or saying they "don't feel well."</p>
+      </div>
+      <div class="sit-box feeling">
+        <h4>What They're Feeling</h4>
+        <p>Trapped. Every conversation about their results feels like a reminder of what they stand to lose. They love you — and that is exactly why this is so heavy.</p>
+      </div>
+    </div>
+    <div class="impact-box">
+      <div class="label">A Common Response</div>
+      <blockquote>"You have nothing to worry about — your results are great. Just stay focused and keep doing what you're doing."</blockquote>
+      <p>Your teenager hears: "This is bigger than you." Dismissing their anxiety — even with good intentions — makes them feel unseen. The public praise turns their results into a performance for others rather than learning for themselves.</p>
+    </div>
+    <div class="accordion">
+      <button class="acc-toggle" onclick="toggleAcc(this)">Tap to see what your teenager needs to hear</button>
+      <div class="acc-body">
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Dial back the public praise</strong>Keep their results between you — not a talking point in social situations. Ask their permission first.</p></div>
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Name what you see</strong>"I've noticed you seem stressed lately. I just want to check in — how are you doing?"</p></div>
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Reframe what success means</strong>"Marks are one measure. I'm far more interested in whether you're learning and whether you're okay."</p></div>
+        <div class="acc-item"><div class="acc-dot"></div><p><strong>Separate their identity from their marks</strong>"You are more than your results. I am proud of the person you are, full stop."</p></div>
+      </div>
+    </div>
+    <div class="ps-card">
+      <div class="ps-label">Reflect on this</div>
+      <p class="ps-question">Has there ever been a time when someone's pride in you felt more like pressure than support? When being known as "the capable one" started to feel like a burden?</p>
+    </div>
+    <div class="ae-nav">
+      <button class="ae-continue-btn done" onclick="document.querySelectorAll('.pill')[3].click()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3 — WHAT HELPS MOST
+════════════════════════════════════════ -->
+<div id="shifts" class="section">
+  <div class="sec-header">
+    <div class="phase-tag">Small Shifts, Big Difference</div>
+    <h2 class="sec-title">What Helps Most</h2>
+    <p class="sec-intro">Small changes in how you respond can make a big difference in how safe your teenager feels talking to you.</p>
+  </div>
+
+  <div class="shift-wrap">
+    <table class="shift-table">
+      <tr>
+        <td>"What mark did you get?"</td>
+        <td>→</td>
+        <td>"How did you feel about how it went?"</td>
+      </tr>
+      <tr>
+        <td>"You need to work harder."</td>
+        <td>→</td>
+        <td>"What do you think got in the way?"</td>
+      </tr>
+      <tr>
+        <td>"You used to be so good at this."</td>
+        <td>→</td>
+        <td>"This subject is tough. What would help?"</td>
+      </tr>
+      <tr>
+        <td>"Don't stress, you'll be fine."</td>
+        <td>→</td>
+        <td>"It sounds like you're carrying a lot. I'm here."</td>
+      </tr>
+      <tr>
+        <td>"Why didn't you tell me?"</td>
+        <td>→</td>
+        <td>"I'm glad I know now. What do you need?"</td>
+      </tr>
+      <tr>
+        <td>"Everyone is counting on you."</td>
+        <td>→</td>
+        <td>"This is your journey. We are here to support you."</td>
+      </tr>
+      <tr>
+        <td>"You just need to focus more."</td>
+        <td>→</td>
+        <td>"What's actually making it hard to concentrate?"</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="quote-block" style="margin-top:28px;">
+    <p>It is not about saying the right thing. It is about creating the conditions where your teenager feels safe enough to be honest with you.</p>
+  </div>
+
+  <div class="ae-nav">
+    <button class="ae-continue-btn done" onclick="document.querySelectorAll('.pill')[4].click()">Continue →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 4 — READING RESULTS
+════════════════════════════════════════ -->
+<div id="report" class="section">
+
+  <div class="ae-progress">
+    <div class="ae-dot-wrap">
+      <span class="ae-dot-step active" id="rpdot1"></span>
+      <span class="ae-dot-step" id="rpdot2"></span>
+      <span class="ae-dot-step" id="rpdot3"></span>
+      <span class="ae-dot-step" id="rpdot4"></span>
+      <span class="ae-dot-step" id="rpdot5"></span>
+      <span class="ae-dot-step" id="rpdot6"></span>
+    </div>
+    <div class="ae-progress-label" id="rp-progress-label">1 of 4</div>
+  </div>
+
+  <!-- Slide 1: The marks -->
+  <div class="ae-slide active" id="rp-slide-1">
+    <div class="sec-header">
+      <div class="phase-tag">Reading Results · Part 1</div>
+      <h2 class="sec-title">Marks Are Information, Not Verdicts</h2>
+      <p class="sec-intro">How you read a result matters as much as the result itself.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-row">
+          <div class="card-num" style="font-size:11px;letter-spacing:1px;">01</div>
+          <div>
+            <h3>A mark shows one moment in time</h3>
+            <p>It reflects how your teenager performed on one task, on one day, under one set of conditions. It does not measure their intelligence, their character, or their future.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-row">
+          <div class="card-num" style="font-size:11px;letter-spacing:1px;">02</div>
+          <div>
+            <h3>Always look at context first</h3>
+            <p>If a class average is available, use it. A mark below your expectations may still be above average for a genuinely hard assessment — or it may flag that something needs attention.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-row">
+          <div class="card-num" style="font-size:11px;letter-spacing:1px;">03</div>
+          <div>
+            <h3>Trend matters more than a single result</h3>
+            <p>One bad result is not a crisis. A consistent downward trend over several assessments in the same subject is worth a calm, curious conversation — ideally with the teacher, not just your teenager.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="context-box">
+      <p><strong>A useful question to ask yourself before reacting:</strong> Is this a one-off, or a pattern? Is this about the subject, the teaching, what's going on at home, or something else? Get curious before getting worried.</p>
+    </div>
+  </div>
+
+  <!-- Slide 2: Start with the good -->
+  <div class="ae-slide" id="rp-slide-2">
+    <div class="sec-header">
+      <div class="phase-tag">Reading Results · Part 2</div>
+      <h2 class="sec-title">Start With the Good</h2>
+      <p class="sec-intro">Before you talk about what went wrong, look for what went right. This changes the tone of everything that follows.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-row"><div class="card-num">1</div>
+        <div><h3>Did anything improve?</h3><p>Even a small gain from the last result is real progress — name it specifically and mean it.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="card-row"><div class="card-num">2</div>
+        <div><h3>Is anything above average?</h3><p>If the class average is shown, a mark that beats it — even in a subject they find hard — is worth acknowledging.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="card-row"><div class="card-num">3</div>
+        <div><h3>Did a teacher say something positive?</h3><p>Comments about effort, curiosity, attitude, or improvement are often more meaningful to a teenager than the mark itself.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="card-row"><div class="card-num">4</div>
+        <div><h3>Did they submit everything?</h3><p>Consistently completing work — even imperfectly — is a sign of resilience and follow-through. That deserves recognition.</p></div></div>
+      </div>
+    </div>
+    <div class="ps-card">
+      <div class="ps-label">Start here</div>
+      <p class="ps-question">Start the conversation with what you noticed that was good. Then move to what needs attention. The order matters enormously.</p>
+    </div>
+  </div>
+
+  <!-- Slide 3: Behaviour comments -->
+  <div class="ae-slide" id="rp-slide-3">
+    <div class="sec-header">
+      <div class="phase-tag">Reading Results · Part 3</div>
+      <h2 class="sec-title">When the Comments Concern You</h2>
+      <p class="sec-intro">Teacher comments about attitude, participation or behaviour are common — and rarely the whole story.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-row"><div class="card-num" style="font-size:11px;letter-spacing:1px;">01</div>
+        <div><h3>What behaviour comments usually cover</h3><p>Most feedback on conduct addresses three things: how your teenager engages in class, the effort they show, and their attitude toward their work and the people around them.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="card-row"><div class="card-num" style="font-size:11px;letter-spacing:1px;">02</div>
+        <div><h3>If something concerns you</h3><p>Ask your teenager one calm, open question first. Then reach out to the teacher for context before drawing any conclusions. Teachers see a different version of your child — that perspective is valuable.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="card-row"><div class="card-num" style="font-size:11px;letter-spacing:1px;">03</div>
+        <div><h3>If it says "quiet" or "disengaged"</h3><p>Quiet teenagers are not failing teenagers. Many highly capable young people go inward under pressure. Being quiet but working hard is a valid way of coping. Ask what's making it hard to participate, rather than demanding they do more.</p></div></div>
+      </div>
+    </div>
+    <div class="context-box">
+      <strong>A useful framing:</strong> A lower effort rating alongside solid marks often means your teenager is managing internally but struggling to show up outwardly. That is worth a gentle conversation — not a confrontation.
+    </div>
+  </div>
+
+  <!-- Slide 4: Drop in some subjects -->
+  <div class="ae-slide" id="rp-slide-4">
+    <div class="sec-header">
+      <div class="phase-tag">Reading Results · Part 4</div>
+      <h2 class="sec-title">When Some Subjects Drop</h2>
+      <p class="sec-intro">It is very common to see uneven results across subjects — and it is rarely a sign of laziness.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-row"><div class="card-num" style="font-size:11px;letter-spacing:1px;">01</div>
+        <div><h3>Why this happens</h3><p>Teenagers naturally invest more energy in subjects they find meaningful, challenging, or where they feel a relationship with the teacher. Less engaging subjects often get less attention — especially under pressure.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="card-row"><div class="card-num" style="font-size:11px;letter-spacing:1px;">02</div>
+        <div><h3>What to do</h3><p>A gentle nudge is enough. Remind them that every subject deserves some attention, and ask what's making those subjects harder to engage with. Often there is a specific reason — a concept they're stuck on, a dynamic in class, or simply finding the subject irrelevant.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="card-row"><div class="card-num" style="font-size:11px;letter-spacing:1px;">03</div>
+        <div><h3>When to take it further</h3><p>If a subject is consistently very low over multiple terms, speak to the teacher. There may be a learning need, a teaching fit issue, or something else going on that would benefit from early attention.</p></div></div>
+      </div>
+    </div>
+    <div class="quote-block" style="margin-top:8px;">
+      <p>Your teenager is not asking for a perfect parent. They are asking for a present one.</p>
+    </div>
+  </div>
+
+  <!-- Slide 5: Connection Card -->
+  <div class="ae-slide" id="rp-slide-5">
+    <div class="sec-header">
+      <div class="phase-tag">Your Take-Away · Connection Card</div>
+      <h2 class="sec-title">Holding the Conversation — Again and Again</h2>
+      <p class="sec-intro">One conversation won't change everything. But a small, regular practice of curiosity and presence will — over time — transform your relationship with your teenager around learning.</p>
+    </div>
+
+    <div class="quote-block">
+      <p>There is no right way to do this. Ask one question. Then stop talking and listen. That is enough.</p>
+    </div>
+
+    <h3 style="font-family:'Lora',serif;font-size:18px;margin:24px 0 14px;color:var(--slate);">Questions to Come Back To</h3>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-row">
+          <div class="card-num" style="font-size:11px;letter-spacing:1px;">01</div>
+          <div>
+            <h3>When things are going well</h3>
+            <p style="margin-bottom:6px;">What's felt good lately — at school or anywhere?</p>
+            <p style="margin-bottom:6px;">What are you proud of this week, even in a small way?</p>
+            <p>What's one thing you've learned recently that surprised you?</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-row">
+          <div class="card-num" style="font-size:11px;letter-spacing:1px;">02</div>
+          <div>
+            <h3>When things are hard</h3>
+            <p style="margin-bottom:6px;">What's feeling heavy right now — is it one thing or everything?</p>
+            <p style="margin-bottom:6px;">What would actually help — do you want advice, or just to talk?</p>
+            <p>Is there anything you've been putting off telling me?</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-row">
+          <div class="card-num" style="font-size:11px;letter-spacing:1px;">03</div>
+          <div>
+            <h3>To deepen connection — any time</h3>
+            <p style="margin-bottom:6px;">What do you wish school was more like?</p>
+            <p style="margin-bottom:6px;">What's one thing about how you learn that I probably don't understand?</p>
+            <p>If you could change one thing about how we talk about school, what would it be?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Lora',serif;font-size:18px;margin:24px 0 14px;color:var(--slate);">Things Worth Saying Out Loud</h3>
+
+    <div class="mirror-grid">
+      <div class="mirror-card">
+        <div class="mirror-header well">After a result — good or bad</div>
+        <div class="mirror-body">
+          <p>I'm more interested in how you feel about it than the number.</p>
+          <p>This result is information. It doesn't define you.</p>
+          <p>What do you think it's telling us?</p>
+        </div>
+      </div>
+      <div class="mirror-card">
+        <div class="mirror-header hard">When they're struggling</div>
+        <div class="mirror-body">
+          <p>I'd rather know about it early than find out later. Always.</p>
+          <p>You don't have to have it figured out before you come to me.</p>
+          <p>I'm not here to fix it — I'm here to be with you while you do.</p>
+        </div>
+      </div>
+      <div class="mirror-card">
+        <div class="mirror-header connect">Any time</div>
+        <div class="mirror-body">
+          <p>I am proud of the person you are becoming — not just the results you produce.</p>
+          <p>You are allowed to find this hard. Hard is how you grow.</p>
+          <p>I see you trying. That matters more than you know.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: Closing -->
+  <div class="ae-slide" id="rp-slide-6">
+    <div style="text-align:center;padding:20px 0 10px;">
+      <div class="phase-tag" style="text-align:center;">Thank You for Reading</div>
+      <h2 class="sec-title" style="text-align:center;margin-bottom:14px;">You Already Have What It Takes</h2>
+    </div>
+
+    <div class="quote-block" style="text-align:center;">
+      <p>Your teenager doesn't need a perfect parent. They need one who keeps showing up — with curiosity, patience, and the willingness to listen.</p>
+    </div>
+
+    <div style="max-width:480px;margin:20px auto;text-align:center;">
+      <p style="font-size:15px;line-height:1.75;color:var(--mid);margin-bottom:20px;">The fact that you read this guide says something important about you. You care enough to reflect, to question your instincts, and to try a different way.</p>
+      <p style="font-size:15px;line-height:1.75;color:var(--mid);margin-bottom:20px;">That matters more than you know.</p>
+    </div>
+
+    <div class="ps-card" style="text-align:center;">
+      <div class="ps-label">One Thing to Take With You</div>
+      <p class="ps-question">Ask one question. Then stop talking and listen. Do that once this week — and notice what happens.</p>
+    </div>
+
+    <div style="text-align:center;margin-top:24px;font-size:13px;color:var(--mid);">
+      Developed by <a href="https://www.kulalearn.com" target="_blank" style="color:var(--teal);font-weight:700;text-decoration:none;">kulalearn.com</a>
+    </div>
+  </div>
+
+  <div class="ae-nav">
+    <button class="ae-back-btn" id="rp-back" onclick="rpNav(-1)" style="display:none;">← Back</button>
+    <button class="ae-continue-btn" id="rp-continue" onclick="rpNav(1)">Continue →</button>
+  </div>
+</div>
+
+</div><!-- end app-wrap -->
+
+<footer>
+  Developed by <a href="https://www.kulalearn.com" target="_blank" style="color:var(--teal);font-weight:700;text-decoration:none;">kulalearn.com</a>
+</footer>
+
+<script>
+  /* ── LANDING ── */
+  function enterApp() {
+    document.getElementById('landing').classList.add('hidden');
+    document.getElementById('app-wrap').classList.add('visible');
+  }
+
+  /* ── TABS ── */
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    if (id === 'enquiry') aeGoTo(1);
+    if (id === 'report') rpGoTo(1);
+    window.scrollTo({ top: document.querySelector('.nav-wrap').offsetTop - 4, behavior: 'smooth' });
+  }
+
+  /* ── SCENARIOS ── */
+  function showScenario(n) {
+    document.querySelectorAll('.scenario-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.sc-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('sc' + n).classList.add('active');
+    document.querySelectorAll('.sc-tab')[n-1].classList.add('active');
+    window.scrollTo({ top: document.querySelector('.nav-wrap').offsetTop - 4, behavior: 'smooth' });
+  }
+
+  /* ── ACCORDION ── */
+  function toggleAcc(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+
+  /* ── AE SLIDES ── */
+  let aeCurrentSlide = 1;
+  const AE_TOTAL = 4;
+
+  function aeNav(dir) {
+    const next = aeCurrentSlide + dir;
+    if (next < 1 || next > AE_TOTAL) return;
+    aeGoTo(next);
+  }
+  function aeGoTo(n) {
+    document.getElementById('ae-slide-' + aeCurrentSlide).classList.remove('active');
+    document.getElementById('aedot' + aeCurrentSlide).classList.remove('active');
+    aeCurrentSlide = n;
+    document.getElementById('ae-slide-' + aeCurrentSlide).classList.add('active');
+    document.getElementById('aedot' + aeCurrentSlide).classList.add('active');
+    document.getElementById('ae-progress-label').textContent = aeCurrentSlide + ' of ' + AE_TOTAL;
+    document.getElementById('ae-back').style.display = aeCurrentSlide > 1 ? 'inline-block' : 'none';
+    const cont = document.getElementById('ae-continue');
+    if (aeCurrentSlide === AE_TOTAL) {
+      cont.textContent = '✓ Done';
+      cont.classList.add('done');
+      cont.onclick = function() { aeGoTo(1); document.querySelectorAll('.pill')[1].click(); };
+    } else {
+      cont.textContent = 'Continue →';
+      cont.classList.remove('done');
+      cont.onclick = function() { aeNav(1); };
+    }
+    window.scrollTo({ top: document.querySelector('.nav-wrap').offsetTop - 4, behavior: 'smooth' });
+  }
+
+  /* ── REPORT SLIDES ── */
+  let rpCurrentSlide = 1;
+  const RP_TOTAL = 6;
+
+  function rpNav(dir) {
+    const next = rpCurrentSlide + dir;
+    if (next < 1 || next > RP_TOTAL) return;
+    rpGoTo(next);
+  }
+  function rpGoTo(n) {
+    document.getElementById('rp-slide-' + rpCurrentSlide).classList.remove('active');
+    document.getElementById('rpdot' + rpCurrentSlide).classList.remove('active');
+    rpCurrentSlide = n;
+    document.getElementById('rp-slide-' + rpCurrentSlide).classList.add('active');
+    document.getElementById('rpdot' + rpCurrentSlide).classList.add('active');
+    document.getElementById('rp-progress-label').textContent = rpCurrentSlide + ' of ' + RP_TOTAL;
+    document.getElementById('rp-back').style.display = rpCurrentSlide > 1 ? 'inline-block' : 'none';
+    const cont = document.getElementById('rp-continue');
+    if (rpCurrentSlide === RP_TOTAL) {
+      cont.textContent = '✓ Done';
+      cont.classList.add('done');
+      cont.onclick = function() { rpGoTo(1); };
+    } else {
+      cont.textContent = 'Continue →';
+      cont.classList.remove('done');
+      cont.onclick = function() { rpNav(1); };
+    }
+    window.scrollTo({ top: document.querySelector('.nav-wrap').offsetTop - 4, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
